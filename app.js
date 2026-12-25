@@ -113,11 +113,8 @@ function pick(s) {
 function touch() { dirty = true; store.set('pano:' + me.name, { plan, pending: true, draft: true }); }
 
 // ---------- message and drawing ----------
-let blobUrl = null;
 function home() {
-  if (blobUrl) URL.revokeObjectURL(blobUrl);
-  blobUrl = URL.createObjectURL(new Blob([me.drawing], { type: 'image/svg+xml' }));
-  page('Inicio', h('img.drawing', { src: blobUrl, alt: me.alt, width: 568, height: 392 }), h('h1.greet', null, me.greeting),
+  page('Inicio', h('img.drawing', { src: me.drawing, alt: me.alt, width: 520, height: 390 }), h('h1.greet', null, me.greeting),
     h('div.words', null, me.letter.split(/\n\s*\n/).map(t => h('p', null, t))), h('p.sign', null, data.texts.signature), orn(),
     btn(data.texts.to_outing, outing), h('p.center', { id: 'again', hidden: !existing }, link('Ver lo que ya elegiste', summary)));
 }
